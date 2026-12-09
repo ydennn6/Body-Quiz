@@ -13,7 +13,7 @@ const chapters = [
     ],
     note: "Otak besar terbagi menjadi empat lobus: frontal (berpikir dan gerak), parietal (perabaan), temporal (pendengaran dan ingatan), dan oksipital (penglihatan)." },
   { group: "Sistem Saraf", title: "Sumsum Tulang Belakang",
-    img: ["Medulla_spinalis_-_Section_-_English.svg"],
+    img: ["images/sumsum-tulang-belakang.jpg"],
     cap: "Penampang melintang sumsum tulang belakang",
     lead: "Sumsum tulang belakang adalah jalur utama yang memanjang dari batang otak ke dalam ruas-ruas tulang belakang. Ruas tulang melindunginya, seperti pipa pelindung untuk kabel penting.",
     pts: [
@@ -108,8 +108,13 @@ function loadImage(img, list, link) {
       return;
     }
     const f = list[n++];
-    link.href = PAGE(f);
-    img.src = FILE(f);
+    const direct = /^(https?:|data:)|[\\/]/.test(f);
+    if (link) {
+      if (link.previousSibling && link.previousSibling.nodeType === 3) link.previousSibling.textContent = direct ? "" : " · ";
+      link.hidden = direct;
+      if (!direct) link.href = PAGE(f);
+    }
+    img.src = direct ? f : FILE(f);
   };
   img.onerror = next;
   img.onload = () => { img.classList.add("ready"); wrap.classList.add("done"); };
