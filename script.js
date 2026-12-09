@@ -86,7 +86,7 @@ const questions = [
 ];
 
 const $ = id => document.getElementById(id);
-const pages = ["home", "materi", "kuis"];
+const pages = ["home", "materi", "kuis", "lab"];
 let current = 0, quiz = { i: 0, answers: [], locked: false, done: false };
 
 function buildToc() {
@@ -123,15 +123,21 @@ function showChapter(i, dir) {
   <article class="chapter ${dir === "prev" ? "prev" : ""}">
     <div class="chapter-head"><span class="no" aria-hidden="true">${no}</span>
       <div><p class="group">${c.group} · Bab ${i + 1} dari ${chapters.length}</p><h1 tabindex="-1" id="ch-title">${c.title}</h1></div></div>
-    <div class="cols">
-      <figure class="figure"><div class="img-wrap"><img alt="Ilustrasi ${c.title}: ${c.cap}" width="900" height="900"></div>
-        <figcaption><span>Gambar</span>${c.cap} · <a id="img-src" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
-      <div class="text"><p class="lead">${c.lead}</p>
-        <div class="points">${c.pts.map((p, k) => `<div class="point"><span>${k + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("")}</div>
-        <aside class="note"><strong>Ingat ini:</strong> ${c.note}</aside></div>
+    <p class="lead">${c.lead}</p>
+    <div class="chapter-grid">
+      <div class="text-col">
+        <div class="points">${c.pts.map((p, k) => `<div class="point"><span>${k + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p>${DETAIL[i] ? `<a class="more" href="#/materi/${i + 1}/${k + 1}">Pelajari lebih rinci →</a>` : ""}</div>`).join("")}</div>
+        <aside class="note"><strong>Ingat ini:</strong> ${c.note}</aside>
+      </div>
+      <div class="visual-col">
+        ${MODEL[i] ? `<section class="viewer-sec card-box"><div id="viewer"></div></section>` : ""}
+        <figure class="figure card-box"><div class="img-wrap"><img alt="Ilustrasi ${c.title}: ${c.cap}" width="900" height="900"></div>
+          <figcaption><span>Ilustrasi</span>${c.cap} · <a id="img-src" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+      </div>
     </div>
   </article>`;
   loadImage(document.querySelector(".img-wrap img"), c.img, $("img-src"));
+  if (MODEL[i]) mount3D($("viewer"), i); else stopViewer();
   const last = i === chapters.length - 1;
   $("pager").innerHTML = `
     ${i > 0 ? `<a class="btn btn-ghost" href="#/materi/${i}">← ${chapters[i - 1].title.split(" ")[0]}</a>` : `<span></span>`}
@@ -140,7 +146,7 @@ function showChapter(i, dir) {
   document.querySelectorAll("#toc a").forEach(a => a.classList.toggle("on", +a.dataset.i === i));
   const on = document.querySelector("#toc a.on");
   if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
-  document.title = `${c.title} · NeuroMotion`;
+  document.title = `${c.title} · NeuroPedia`;
   current = i;
 }
 
@@ -190,19 +196,43 @@ function renderResult() {
 }
 
 function route() {
-  const [p, n] = location.hash.replace(/^#\/?/, "").split("/");
+  const [p, n, sub] = location.hash.replace(/^#\/?/, "").split("/");
   const page = pages.includes(p) ? p : "home";
+  stopViewer();
   pages.forEach(id => $(id).classList.toggle("hidden", id !== page));
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === page));
   if (page === "materi") {
     const i = Math.min(Math.max((parseInt(n, 10) || 1) - 1, 0), chapters.length - 1);
-    showChapter(i, i < current ? "prev" : "next");
+    const k = parseInt(sub, 10) - 1;
+    if (DETAIL[i] && k >= 0 && k < DETAIL[i].length) showDetail(i, k, "next");
+    else showChapter(i, i < current ? "prev" : "next");
     $("ch-title").focus({ preventScroll: true });
-  } else if (page === "kuis") { document.title = "Kuis · NeuroMotion"; renderQuiz(); }
-  else document.title = "NeuroMotion · Media Belajar";
+  } else if (page === "lab") { document.title = "Lab · NeuroPedia"; renderLab();
+  } else if (page === "kuis") { document.title = "Kuis · NeuroPedia"; renderQuiz(); }
+  else document.title = "NeuroPedia · Media Belajar";
   window.scrollTo({ top: 0 });
 }
 
+function initTheme() {
+  const btn = $("theme-toggle");
+  if (!btn) return;
+  const label = btn.querySelector(".theme-label");
+  const sync = dark => {
+    if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+    btn.setAttribute("aria-pressed", String(dark));
+    btn.setAttribute("aria-label", dark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+    if (label) label.textContent = dark ? "Mode Terang" : "Mode Gelap";
+  };
+  sync(document.documentElement.getAttribute("data-theme") === "dark");
+  btn.addEventListener("click", () => {
+    const dark = document.documentElement.getAttribute("data-theme") !== "dark";
+    sync(dark);
+    try { localStorage.setItem("neuropedia-theme", dark ? "dark" : "light"); } catch (e) {}
+  });
+}
+
+initTheme();
 buildToc();
 window.addEventListener("hashchange", route);
 route();

@@ -1,22 +1,73 @@
 /* ============================================================
-   WARNA UTAMA (TEMA: HIJAU GELAP & KREM)
+   WARNA UTAMA (TEMA: HIJAU GELAP & KREM / MODE GELAP)
    Ubah nilai variabel di bawah ini untuk mengganti warna seluruh website.
    ============================================================ */
 :root {
-  --paper:      #F4F1EA;   /* Warna latar belakang utama (krem) */
-  --card:       #FDFCF8;   /* Warna latar kartu / card */
-  --ink:        #1B3A2D;   /* Warna teks utama (hijau tua) */
-  --muted:      #4A6B5D;   /* Warna teks sekunder / redup */
-  --line:       #C2CEBD;   /* Warna garis / border */
-  --nerve:      #2D6A4F;   /* Warna aksen utama (hijau daun) */
-  --nerve-soft: #D8E8D4;   /* Warna aksen lembut (hijau muda) */
-  --ok:         #1F6B45;   /* Warna jawaban benar */
-  --ok-bg:      #E3F0E7;   /* Warna latar jawaban benar */
-  --bad:        #9F2A2A;   /* Warna jawaban salah */
-  --bad-bg:     #F6E2E0;   /* Warna latar jawaban salah */
-  --serif:      "Fraunces", Georgia, serif;
-  --sans:       "DM Sans", system-ui, sans-serif;
-  --ease:       cubic-bezier(.22,.8,.24,1);
+  --paper:       #F4F1EA;   /* Warna latar belakang utama (krem) */
+  --dot:         rgba(194, 206, 189, 0.42);
+  --card:        #FDFCF8;   /* Warna latar kartu / card */
+  --card-2:      #F5F7F2;   /* Warna latar sekunder / panel */
+  --ink:         #1B3A2D;   /* Warna teks utama (hijau tua) */
+  --body:        #3A5A4A;   /* Warna teks paragraf */
+  --muted:       #527163;   /* Warna teks sekunder / redup */
+  --line:        #C8D4C3;   /* Warna garis / border */
+  --hover-bg:    #DCE6D7;   /* Warna hover nav / tombol */
+  --nerve:       #2D6A4F;   /* Warna aksen utama (hijau daun) */
+  --nerve-soft:  #E1EEE0;   /* Warna aksen lembut (hijau muda) */
+  --btn-bg:      #1B3A2D;   /* Latar tombol utama */
+  --btn-ink:     #FFFFFF;   /* Teks tombol utama */
+  --btn-hover:   #2D6A4F;   /* Hover tombol utama */
+  --plate-shadow:#B8C9B4;
+  --shadow-sm:   0 2px 10px rgba(27, 58, 45, 0.05);
+  --shadow-md:   0 8px 24px rgba(27, 58, 45, 0.08);
+  --diagram-bg:  #FFFFFF;   /* Latar diagram SVG (tetap terang agar label terbaca) */
+  --svg-bg:      #FFFFFF;
+  --v3d-bg:      radial-gradient(circle at 50% 38%, #FFFFFF 0%, #E6EFE2 100%);
+  --tip-bg:      #1B3A2D;
+  --tip-ink:     #FFFFFF;
+  --shimmer-a:   #DFE8DA;
+  --shimmer-b:   #F4F1EA;
+  --ok:          #1F6B45;   /* Warna jawaban benar */
+  --ok-bg:       #E3F0E7;   /* Warna latar jawaban benar */
+  --bad:         #9F2A2A;   /* Warna jawaban salah */
+  --bad-bg:      #F6E2E0;   /* Warna latar jawaban salah */
+  --serif:       "Fraunces", Georgia, serif;
+  --sans:        "DM Sans", system-ui, sans-serif;
+  --ease:        cubic-bezier(.22,.8,.24,1);
+  --radius:      14px;
+  color-scheme:  light;
+}
+
+:root[data-theme="dark"] {
+  --paper:       #0E1713;
+  --dot:         rgba(82, 183, 136, 0.14);
+  --card:        #15221C;
+  --card-2:      #1A2A22;
+  --ink:         #ECF3EE;
+  --body:        #C3D5C9;
+  --muted:       #8FB09E;
+  --line:        #273E33;
+  --hover-bg:    #20352B;
+  --nerve:       #52B788;
+  --nerve-soft:  #193427;
+  --btn-bg:      #52B788;
+  --btn-ink:     #0B1611;
+  --btn-hover:   #74C69D;
+  --plate-shadow:#080E0B;
+  --shadow-sm:   0 2px 12px rgba(0, 0, 0, 0.25);
+  --shadow-md:   0 10px 28px rgba(0, 0, 0, 0.36);
+  --diagram-bg:  #EEF2EC;
+  --svg-bg:      #192821;
+  --v3d-bg:      radial-gradient(circle at 50% 38%, #20362B 0%, #0B1410 100%);
+  --tip-bg:      #0B1410;
+  --tip-ink:     #ECF3EE;
+  --shimmer-a:   #1B2D24;
+  --shimmer-b:   #243B30;
+  --ok:          #6EE7B7;
+  --ok-bg:       #133124;
+  --bad:         #FCA5A5;
+  --bad-bg:      #3B1818;
+  color-scheme:  dark;
 }
 
 * { box-sizing: border-box }
@@ -25,268 +76,472 @@ body {
   margin: 0; min-width: 320px;
   font: 400 16px/1.65 var(--sans);
   color: var(--ink);
-  background: var(--paper) radial-gradient(#c2cebd55 .7px, transparent .7px) 0 0/22px 22px;
+  background: var(--paper) radial-gradient(var(--dot) .8px, transparent .8px) 0 0/22px 22px;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
 }
 h1,h2,h3,p { margin: 0 }
-h1,h2,h3 { font-family: var(--serif); font-weight: 700; line-height: 1.12; letter-spacing: -.02em }
+h1,h2,h3 { font-family: var(--serif); font-weight: 700; line-height: 1.14; letter-spacing: -.02em }
 em { font-style: italic; color: var(--nerve) }
 a { color: inherit }
-:focus-visible { outline: 3px solid var(--nerve); outline-offset: 3px; border-radius: 4px }
+:focus-visible { outline: 3px solid var(--nerve); outline-offset: 3px; border-radius: 6px }
 
-.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; z-index: 9 }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--btn-bg); color: var(--btn-ink); padding: 10px 14px; border-radius: 8px; z-index: 20 }
 .skip:focus { top: 12px }
 
-.top, main, footer { width: min(100% - 40px, 1080px); margin-inline: auto }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 }
-.brand { font: 700 24px var(--serif); text-decoration: none; letter-spacing: -.03em }
-.top nav { display: flex; gap: 4px }
+.top, main, footer { width: min(100% - 40px, 1180px); margin-inline: auto }
+
+/* ---- Header & Navigasi ---- */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px 0 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { font: 700 24px var(--serif); text-decoration: none; letter-spacing: -.03em; flex: none }
+.top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.top nav { display: flex; gap: 4px; align-items: center }
 .top nav a {
-  text-decoration: none; padding: 10px 14px; min-height: 44px;
+  text-decoration: none; padding: 9px 15px; min-height: 42px;
   display: inline-flex; align-items: center; border-radius: 999px;
   font-weight: 500; font-size: 15px; color: var(--muted);
   transition: background .2s, color .2s;
 }
-.top nav a:hover { color: var(--ink); background: #d4dfcf }
-.top nav a.on { background: var(--ink); color: #fff }
+.top nav a:hover { color: var(--ink); background: var(--hover-bg) }
+.top nav a.on { background: var(--btn-bg); color: var(--btn-ink); font-weight: 700 }
 
-main { padding-bottom: 56px; outline: 0 }
-.page { animation: rise .45s var(--ease) both }
+/* ---- Tombol Mode Gelap ---- */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 42px; padding: 0 14px;
+  border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--card); color: var(--ink);
+  font: 600 13.5px var(--sans); cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background .2s, border-color .2s, transform .2s var(--ease);
+}
+.theme-toggle:hover { background: var(--hover-bg); border-color: var(--nerve); transform: translateY(-1px) }
+.theme-toggle:active { transform: translateY(0) }
+.theme-toggle .icon-sun { display: none }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block }
+
+main { padding-bottom: 64px; outline: 0 }
+.page { animation: rise .4s var(--ease) both }
 .hidden { display: none !important }
-@keyframes rise { from { opacity: 0; transform: translateY(14px) } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px) } }
 
-.kicker { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--nerve); margin-bottom: 16px }
-.lead { font-size: 18px; color: #3a5a4a; max-width: 58ch }
+.kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--nerve); margin-bottom: 12px }
+.lead { font-size: 17.5px; color: var(--body); max-width: 62ch; line-height: 1.65 }
 
 /* ---- Tombol ---- */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; padding: 0 22px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 46px; padding: 0 22px; border-radius: 999px;
   font: 700 15px var(--sans); text-decoration: none;
-  border: 2px solid var(--ink); cursor: pointer;
-  transition: transform .2s var(--ease), background .2s, color .2s;
+  border: 2px solid var(--btn-bg); cursor: pointer;
+  transition: transform .2s var(--ease), background .2s, color .2s, border-color .2s;
 }
 .btn:hover:not(:disabled) { transform: translateY(-2px) }
 .btn:active:not(:disabled) { transform: translateY(0) }
-.btn-primary { background: var(--ink); color: #fff }
-.btn-primary:hover:not(:disabled) { background: var(--nerve); border-color: var(--nerve) }
-.btn-ghost { background: transparent; color: var(--ink) }
-.btn-ghost:hover:not(:disabled) { background: #d4dfcf }
-.btn:disabled { opacity: .4; cursor: not-allowed }
+.btn-primary { background: var(--btn-bg); color: var(--btn-ink) }
+.btn-primary:hover:not(:disabled) { background: var(--btn-hover); border-color: var(--btn-hover) }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line) }
+.btn-ghost:hover:not(:disabled) { background: var(--hover-bg); border-color: var(--nerve) }
+.btn:disabled { opacity: .42; cursor: not-allowed }
 
 /* ============================================================
    HALAMAN BERANDA (HOME)
    ============================================================ */
 .hero {
-  display: grid; grid-template-columns: 1.15fr .85fr;
-  gap: clamp(24px,5vw,64px); align-items: center;
-  padding: clamp(12px,3vw,36px) 0 40px;
+  display: grid; grid-template-columns: 1.12fr .88fr;
+  gap: clamp(28px, 5vw, 64px); align-items: center;
+  padding: clamp(16px, 3vw, 40px) 0 44px;
 }
-.hero h1 { font-size: clamp(36px,5.6vw,62px); margin-bottom: 22px; text-wrap: balance }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px }
+.hero h1 { font-size: clamp(36px, 5.2vw, 58px); margin-bottom: 20px; text-wrap: balance }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px }
 
-/* -- GAMBAR BERANDA --
-   Gambar hero di halaman utama. Untuk mengganti:
-   → Buka index.html baris 36, ubah atribut "src" pada tag <img>
-   --------------------------------------------------- */
 .plate {
   margin: 0; background: var(--card); border: 1px solid var(--line);
-  border-radius: 6px; padding: 14px 14px 12px;
-  box-shadow: 6px 6px 0 #b8c9b4;
-  transform: rotate(1.2deg); transition: transform .5s var(--ease);
+  border-radius: var(--radius); padding: 14px;
+  box-shadow: 6px 6px 0 var(--plate-shadow);
+  transform: rotate(1deg); transition: transform .45s var(--ease), box-shadow .3s;
 }
 .plate:hover { transform: rotate(0) }
-.plate img { display: block; width: 100%; height: auto; max-height: 430px; object-fit: contain; background: #fff }
+.plate img {
+  display: block; width: 100%; height: auto; max-height: 410px;
+  object-fit: contain; background: var(--diagram-bg);
+  border-radius: 8px; padding: 8px;
+}
 
-figcaption { font-size: 12.5px; color: var(--muted); margin-top: 10px }
+figcaption { font-size: 12.5px; color: var(--muted); margin-top: 10px; line-height: 1.45 }
 figcaption span { font-weight: 700; color: var(--nerve); margin-right: 6px; letter-spacing: .06em; text-transform: uppercase }
 
-.pathway { border-top: 2px solid var(--ink); padding-top: 24px }
+.pathway { border-top: 2px solid var(--line); padding-top: 28px }
 .pathway h2 { font-size: 26px; margin-bottom: 22px }
 .track {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; position: relative;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; position: relative;
 }
 .track::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 19px; height: 2px;
-  background: linear-gradient(90deg,transparent,var(--nerve),transparent) -40% 0/40% 100% no-repeat, var(--line);
-  animation: pulse 3.6s linear infinite;
+  content: ""; position: absolute; left: 20px; right: 20px; top: 36px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--nerve), transparent) -40% 0/40% 100% no-repeat, var(--line);
+  animation: pulse 3.6s linear infinite; z-index: 0;
 }
 @keyframes pulse { to { background-position: 140% 0, 0 0 } }
-.track li { position: relative; font-weight: 700; font-size: 15px }
-.track b {
-  display: grid; place-items: center; width: 40px; height: 40px;
-  border-radius: 50%; background: var(--paper); border: 2px solid var(--ink);
-  margin-bottom: 12px; font-family: var(--serif);
+.track li {
+  position: relative; z-index: 1; font-weight: 700; font-size: 15px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; box-shadow: var(--shadow-sm);
+  transition: border-color .2s, transform .2s var(--ease);
 }
-.track small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 2px }
+.track li:hover { border-color: var(--nerve); transform: translateY(-2px) }
+.track b {
+  display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 50%; background: var(--nerve-soft); color: var(--nerve);
+  border: 2px solid var(--nerve);
+  margin-bottom: 12px; font-family: var(--serif); font-size: 15px;
+}
+.track small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 4px }
 
 /* ============================================================
    HALAMAN MATERI (STUDY)
    ============================================================ */
-.study { display: grid; grid-template-columns: 230px 1fr; gap: clamp(24px,4vw,56px); padding-top: 8px }
+.study {
+  display: grid; grid-template-columns: 240px 1fr;
+  gap: clamp(24px, 3.5vw, 44px); padding-top: 6px;
+}
 
 /* Daftar isi / sidebar bab */
-.toc { position: sticky; top: 16px; align-self: start; display: grid; gap: 2px }
-.toc h2 { font: 700 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; padding-left: 12px }
-.toc h2:first-child { margin-top: 0 }
+.toc {
+  position: sticky; top: 18px; align-self: start;
+  display: grid; gap: 3px;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px 10px;
+  box-shadow: var(--shadow-sm);
+}
+.toc h2 {
+  font: 700 11.5px var(--sans); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin: 14px 0 6px; padding-left: 10px;
+}
+.toc h2:first-child { margin-top: 2px }
 .toc a {
   display: flex; gap: 10px; align-items: baseline; text-decoration: none;
-  padding: 9px 12px; min-height: 44px; border-radius: 10px;
-  font-weight: 500; font-size: 15px; color: var(--muted);
-  border-left: 3px solid transparent; transition: background .2s, color .2s;
+  padding: 8px 10px; min-height: 40px; border-radius: 10px;
+  font-weight: 500; font-size: 14.5px; color: var(--muted);
+  border-left: 3px solid transparent; transition: background .2s, color .2s, border-color .2s;
 }
-.toc a i { font: 700 13px var(--serif); font-style: normal; color: var(--nerve) }
-.toc a:hover { background: #d4dfcf; color: var(--ink) }
-.toc a.on { background: var(--card); color: var(--ink); border-left-color: var(--nerve); font-weight: 700 }
+.toc a i { font: 700 12.5px var(--serif); font-style: normal; color: var(--nerve); flex: none }
+.toc a:hover { background: var(--hover-bg); color: var(--ink) }
+.toc a.on { background: var(--nerve-soft); color: var(--ink); border-left-color: var(--nerve); font-weight: 700 }
 
 /* Konten bab */
-.chapter { animation: slide-next .5s var(--ease) both }
+.reader { min-width: 0 }
+.chapter { animation: slide-next .45s var(--ease) both }
 .chapter.prev { animation-name: slide-prev }
-@keyframes slide-next { from { opacity: 0; transform: translateX(36px) } }
-@keyframes slide-prev { from { opacity: 0; transform: translateX(-36px) } }
+@keyframes slide-next { from { opacity: 0; transform: translateX(28px) } }
+@keyframes slide-prev { from { opacity: 0; transform: translateX(-28px) } }
 
-.chapter-head { display: flex; gap: 18px; align-items: flex-end; margin-bottom: 26px }
-.chapter-head .no { font: 700 clamp(56px,8vw,88px)/.8 var(--serif); color: var(--nerve); opacity: .9 }
-.chapter-head h1 { font-size: clamp(32px,4.6vw,48px) }
-.group { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px }
+.chapter-head { display: flex; gap: 16px; align-items: flex-end; margin-bottom: 14px }
+.chapter-head .no { font: 700 clamp(50px, 6.5vw, 76px)/.82 var(--serif); color: var(--nerve); opacity: .92 }
+.chapter-head h1 { font-size: clamp(28px, 4vw, 44px) }
+.group { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px }
+.chapter > .lead { margin-bottom: 24px }
 
-/* Layout konten: gambar di atas, teks di bawah (1 kolom) */
-.cols { display: grid; grid-template-columns: 1fr; gap: clamp(20px,3.5vw,44px); align-items: start }
+/* Layout 2 kolom rapi di Materi: Teks di kiri, Model 3D & Gambar di kanan */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(22px, 3vw, 34px);
+  align-items: start;
+}
+.visual-col {
+  display: grid;
+  gap: 20px;
+}
 
-/* -- GAMBAR MATERI (CARD) --
-   Gambar tiap bab ditampilkan di dalam card ini.
-   Untuk mengganti gambar:
-   → Buka script.js, cari array "chapters" (mulai baris 4)
-   → Setiap bab punya properti "img" berisi nama file dari Wikimedia Commons
-   → Contoh: img: ["Brain-anatomy.jpg"]
-   → Ganti nama file dengan gambar yang diinginkan
-   --------------------------------------------------- */
-.figure {
-  margin: 0 auto;              /* Posisi: tengah secara horizontal */
+.card-box {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 12px;
-  max-width: 520px;            /* Lebar maksimum card gambar */
-  width: 100%;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
 }
 
-/* Wadah gambar di dalam card — gambar di-center dan tidak terpotong */
+.figure { margin: 0; width: 100% }
 .img-wrap {
-  background: #fff;
-  display: flex;
-  justify-content: center;     /* Gambar di tengah horizontal */
-  align-items: center;         /* Gambar di tengah vertikal */
-  min-height: 200px;
-  overflow: hidden;
-  padding: 16px;
-  position: relative;
+  background: var(--diagram-bg);
+  border-radius: 10px;
+  display: flex; justify-content: center; align-items: center;
+  min-height: 190px; overflow: hidden; padding: 14px; position: relative;
+  border: 1px solid var(--line);
 }
-/* Loading shimmer saat gambar sedang dimuat */
 .img-wrap::before {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(100deg, #dfe8da 30%, #f4f1ea 50%, #dfe8da 70%) 0 0/200% 100%;
+  background: linear-gradient(100deg, var(--shimmer-a) 30%, var(--shimmer-b) 50%, var(--shimmer-a) 70%) 0 0/200% 100%;
   animation: shimmer 1.4s linear infinite;
 }
 .img-wrap.done::before { display: none }
 @keyframes shimmer { to { background-position: -200% 0 } }
-
-/* Gambar itu sendiri */
 .img-wrap img {
-  max-width: 100%;
-  max-height: 500px;           /* Batas tinggi gambar agar tidak terlalu besar */
-  object-fit: contain;         /* Gambar tidak terpotong, selalu tampil utuh */
-  opacity: 0;
-  transition: opacity .5s;
+  max-width: 100%; max-height: 280px; width: auto; height: auto;
+  object-fit: contain; opacity: 0; transition: opacity .45s;
 }
 .img-wrap img.ready { opacity: 1 }
 .img-fail { padding: 20px; text-align: center; color: var(--muted); font-size: 14px }
 
-/* Teks materi */
-.text .lead { font-size: 17.5px; margin-bottom: 24px }
-.points { display: grid; gap: 0; margin-bottom: 24px }
+/* Teks & Poin Materi */
+.points { display: grid; gap: 12px; margin-bottom: 20px }
 .point {
-  display: grid; grid-template-columns: 36px 1fr; gap: 4px 12px;
-  padding: 16px 0; border-top: 1px solid var(--line);
-  animation: rise .5s var(--ease) both;
+  display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px;
+  padding: 16px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  animation: rise .45s var(--ease) both;
+  transition: border-color .2s;
 }
-.point:nth-child(1){animation-delay:.12s}
-.point:nth-child(2){animation-delay:.2s}
-.point:nth-child(3){animation-delay:.28s}
-.point:nth-child(4){animation-delay:.36s}
-.point span { font: 700 15px var(--serif); color: var(--nerve); padding-top: 2px }
-.point h3 { font-size: 18px; font-family: var(--sans); font-weight: 700; letter-spacing: 0 }
-.point p { grid-column: 2; color: #3a5a4a; font-size: 15.5px }
+.point:hover { border-color: var(--nerve) }
+.point:nth-child(1){animation-delay:.08s}
+.point:nth-child(2){animation-delay:.15s}
+.point:nth-child(3){animation-delay:.22s}
+.point:nth-child(4){animation-delay:.29s}
+.point span {
+  display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 50%; background: var(--nerve-soft); color: var(--nerve);
+  font: 700 14px var(--serif); margin-top: 1px;
+}
+.point h3 { font-size: 17.5px; font-family: var(--sans); font-weight: 700; letter-spacing: 0; align-self: center }
+.point p { grid-column: 2; color: var(--body); font-size: 15px; line-height: 1.6; margin-top: 2px }
 
 .note {
   background: var(--nerve-soft); border-left: 4px solid var(--nerve);
-  padding: 16px 18px; border-radius: 0 10px 10px 0;
-  font-size: 15.5px; animation: rise .5s .44s var(--ease) both;
+  padding: 16px 18px; border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 15px; color: var(--ink);
+  animation: rise .45s .32s var(--ease) both;
 }
 .pager {
   display: flex; justify-content: space-between; align-items: center;
-  gap: 12px; margin-top: 36px; padding-top: 22px; border-top: 2px solid var(--ink);
+  gap: 12px; margin-top: 32px; padding-top: 22px; border-top: 2px solid var(--line);
 }
 .pager .count { font: 700 14px var(--serif); color: var(--muted) }
 
 /* ============================================================
    HALAMAN KUIS
    ============================================================ */
-.quiz { max-width: 720px; margin: 0 auto; padding-top: 8px }
-.q-meta { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 10px }
-.bar { height: 6px; background: var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 28px }
+.quiz { max-width: 760px; margin: 0 auto; padding-top: 8px }
+.q-meta { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--muted) }
+.bar { height: 7px; background: var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 28px }
 .bar i { display: block; height: 100%; background: var(--nerve); transform-origin: left; transition: transform .5s var(--ease) }
-.q-card { animation: slide-next .45s var(--ease) both }
-.q-card h2 { font-size: clamp(24px,3.6vw,32px); margin-bottom: 24px; text-wrap: balance }
+.q-card {
+  animation: slide-next .45s var(--ease) both;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(20px, 3vw, 28px);
+  box-shadow: var(--shadow-sm);
+}
+.q-card h2 { font-size: clamp(22px, 3.2vw, 30px); margin-bottom: 22px; text-wrap: balance }
 .opts { display: grid; gap: 10px }
 .opt {
   display: flex; gap: 14px; align-items: center; text-align: left;
-  width: 100%; min-height: 56px; padding: 12px 16px;
+  width: 100%; min-height: 54px; padding: 12px 16px;
   border: 2px solid var(--line); border-radius: 12px;
-  background: var(--card); font: 500 16px var(--sans); color: var(--ink);
+  background: var(--card-2); font: 500 15.5px var(--sans); color: var(--ink);
   cursor: pointer; transition: border-color .2s, background .2s, transform .2s var(--ease);
 }
 .opt b { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid currentColor; font: 700 13px var(--sans) }
-.opt:hover:not(:disabled) { border-color: var(--ink); transform: translateX(4px) }
+.opt:hover:not(:disabled) { border-color: var(--nerve); background: var(--hover-bg); transform: translateX(4px) }
 .opt:disabled { cursor: default }
 .opt.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok) }
 .opt.no { border-color: var(--bad); background: var(--bad-bg); color: var(--bad) }
 .opt.ok::after { content: "Benar"; margin-left: auto; font-size: 13px; font-weight: 700 }
 .opt.no::after { content: "Pilihanmu"; margin-left: auto; font-size: 13px; font-weight: 700 }
-.explain { margin-top: 18px; padding: 16px 18px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 15.5px; animation: rise .35s var(--ease) both }
+.explain { margin-top: 18px; padding: 16px 18px; border-radius: 12px; background: var(--nerve-soft); border: 1px solid var(--line); font-size: 15px; animation: rise .35s var(--ease) both }
 .explain strong { display: block; margin-bottom: 2px }
-.q-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px }
+.q-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; flex-wrap: wrap }
 .result { text-align: center; padding: 24px 0; animation: rise .5s var(--ease) both }
-.score { font: 700 clamp(88px,18vw,140px)/1 var(--serif); color: var(--nerve); margin: 8px 0 }
+.score { font: 700 clamp(84px, 16vw, 132px)/1 var(--serif); color: var(--nerve); margin: 8px 0 }
 .score small { font-size: .28em; color: var(--muted) }
 .result .lead { margin: 0 auto 22px }
-.review { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 auto 26px; max-width: 520px; font-size: 15.5px }
+.review { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 0 auto 26px; max-width: 520px; font-size: 15.5px }
 .review ul { margin: 8px 0 0; padding-left: 20px }
 footer { border-top: 1px solid var(--line); padding: 20px 0 32px; font-size: 13px; color: var(--muted) }
 
 /* ============================================================
+   DETAIL POIN & MODEL 3D
+   ============================================================ */
+.more {
+  grid-column: 2; justify-self: start; min-height: 38px; margin-top: 10px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 16px; border-radius: 999px;
+  font: 700 13.5px var(--sans);
+  background: var(--btn-bg); color: var(--btn-ink);
+  border: 1.5px solid var(--btn-bg); text-decoration: none;
+  box-shadow: 0 3px 0 var(--plate-shadow), var(--shadow-sm);
+  cursor: pointer;
+  transition: transform .18s var(--ease), background .2s, border-color .2s, box-shadow .18s var(--ease);
+}
+.more:hover {
+  background: var(--btn-hover); border-color: var(--btn-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--plate-shadow), var(--shadow-md);
+}
+.more:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--plate-shadow);
+}
+.more:focus-visible { border-radius: 999px }
+.crumb { margin-bottom: 16px }
+.crumb a {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 700; font-size: 14px; color: var(--nerve); text-decoration: none;
+  padding: 6px 12px; border-radius: 999px; background: var(--nerve-soft);
+  transition: background .2s;
+}
+.crumb a:hover { background: var(--hover-bg) }
+
+.cols2 {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3.5vw, 36px); align-items: start; margin-top: 22px;
+}
+.detail-text {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm);
+}
+.para { margin-bottom: 14px; color: var(--body); line-height: 1.65 }
+.facts { margin: 0; padding-left: 20px; color: var(--body) }
+.facts li { margin-bottom: 8px }
+
+.v-h { font-size: 18px; margin-bottom: 12px; font-family: var(--serif) }
+.viewer-sec { width: 100% }
+.viewer-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+}
+.viewer-head .v-h { margin-bottom: 0 }
+.v-controls { display: flex; align-items: center; gap: 6px }
+.v-ctrl {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 32px; padding: 0 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--card-2); color: var(--ink);
+  font: 600 12px var(--sans); cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.v-ctrl:hover { border-color: var(--nerve); background: var(--hover-bg) }
+.v-ctrl.on { background: var(--nerve-soft); border-color: var(--nerve); color: var(--nerve) }
+
+.v3d {
+  position: relative; height: 350px;
+  border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; background: var(--v3d-bg);
+}
+.v3d canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y }
+.v-hint {
+  position: absolute; right: 10px; bottom: 8px; z-index: 1;
+  font-size: 11px; font-weight: 500; color: var(--muted);
+  background: var(--card); border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 999px; opacity: .88; pointer-events: none;
+}
+.v-tip {
+  position: absolute; z-index: 3; max-width: 220px; pointer-events: none;
+  background: var(--tip-bg); color: var(--tip-ink);
+  padding: 8px 11px; border-radius: 8px; font-size: 13px; line-height: 1.4;
+  box-shadow: var(--shadow-md); border: 1px solid var(--line);
+}
+.v-tip[hidden] { display: none }
+.v-tip b { display: block; margin-bottom: 2px }
+
+.v-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px }
+.v-list button {
+  min-height: 34px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card-2); color: var(--ink);
+  font: 500 13px var(--sans); cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.v-list button:hover,
+.v-list button.on {
+  border-color: var(--nerve); background: var(--nerve-soft); color: var(--nerve); font-weight: 700;
+}
+.v-info {
+  margin-top: 10px; padding: 12px 14px; min-height: 4em;
+  background: var(--nerve-soft); border-left: 4px solid var(--nerve);
+  border-radius: 0 10px 10px 0; font-size: 14px; color: var(--ink);
+}
+
+/* ============================================================
+   HALAMAN LAB
+   ============================================================ */
+.lab { max-width: 780px }
+.lab-h { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 22px }
+.lab-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 22px; margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.lab-card h2 { font-size: 22px; margin-bottom: 8px }
+.lab-card p { color: var(--body); margin-bottom: 12px }
+.lab-s { font-size: 14.5px; margin: 12px 0 0; color: var(--body) }
+.rt {
+  width: 100%; min-height: 150px; border: 2px solid var(--line); border-radius: 12px;
+  background: var(--hover-bg); color: var(--ink); font: 700 22px var(--sans);
+  cursor: pointer; transition: background .15s, border-color .15s;
+}
+.rt.wait { background: #b9433a; border-color: #b9433a; color: #fff }
+.rt.go { background: #2e9e5b; border-color: #2e9e5b; color: #fff }
+.steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px }
+.steps li {
+  padding: 11px 14px; border: 2px solid var(--line); border-radius: 10px;
+  opacity: .5; transition: opacity .3s, background .3s, border-color .3s;
+}
+.steps li span { display: block; font-size: 14.5px; color: var(--muted) }
+.steps li.on { opacity: 1; border-color: var(--nerve); background: var(--nerve-soft) }
+.steps li.now { transform: translateX(6px); transition: transform .3s var(--ease) }
+.lab .cta { margin: 14px 0 0 }
+.arm-box { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: center }
+.arm-box svg {
+  width: 100%; max-width: 220px;
+  background: var(--svg-bg); border: 1px solid var(--line);
+  border-radius: 10px; color: var(--ink);
+}
+.mu { transition: transform .6s var(--ease), opacity .6s; transform-box: fill-box; transform-origin: center }
+.fa { transition: transform .6s var(--ease); transform-origin: 100px 120px }
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
+@media (max-width: 1020px) {
+  .chapter-grid { grid-template-columns: 1fr }
+  .cols2 { grid-template-columns: 1fr }
+}
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr }
-  .plate { max-width: 420px; transform: none }
-  .track { grid-template-columns: 1fr; gap: 18px }
+  .plate { max-width: 440px; transform: none }
+  .track { grid-template-columns: 1fr; gap: 12px }
   .track::before { display: none }
-  .track li { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px }
+  .track li { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: center }
   .track b { grid-row: span 2; margin: 0 }
   .study { grid-template-columns: 1fr }
-  .toc { position: static; display: flex; overflow-x: auto; gap: 6px; padding-bottom: 8px }
+  .toc {
+    position: static; display: flex; overflow-x: auto; gap: 6px;
+    padding: 8px; background: var(--card);
+  }
   .toc h2 { display: none }
-  .toc a { flex: none; border-left: 0; border: 1px solid var(--line); border-radius: 999px }
+  .toc a { flex: none; border-left: 0; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px }
   .toc a.on { border-color: var(--nerve) }
+  .v3d { height: 310px }
 }
-@media (max-width: 520px) {
-  .top { flex-direction: column; align-items: flex-start; gap: 8px }
-  .top nav { width: 100%; overflow-x: auto }
+@media (max-width: 600px) {
+  .arm-box { grid-template-columns: 1fr }
+  .top { flex-wrap: wrap }
+  .top-actions { width: 100%; justify-content: space-between }
+  .top nav { overflow-x: auto; max-width: 100% }
   .pager .btn { padding: 0 16px }
   .pager .count { display: none }
+  .theme-label { display: none }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }
   html { scroll-behavior: auto }
+}
+
+footer {
+  text-align: center; font-size: 13px; color: var(--muted); margin-top: 44px
 }

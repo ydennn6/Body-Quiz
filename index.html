@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="NeuroPedia: media belajar interaktif sistem saraf dan sistem gerak manusia.">
 <title>NeuroPedia · Media Belajar</title>
+<script>
+try {
+  if (localStorage.getItem("neuropedia-theme") === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+} catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
@@ -14,18 +21,26 @@
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="top">
   <a class="brand" href="#/" aria-label="Neuropedia, beranda">Neuro<em>Pedia</em></a>
-  <nav aria-label="Navigasi utama">
-    <a href="#/" data-nav="home">Beranda</a>
-    <a href="#/materi/1" data-nav="materi">Materi</a>
-    <a href="#/kuis" data-nav="kuis">Kuis</a>
-  </nav>
+  <div class="top-actions">
+    <nav aria-label="Navigasi utama">
+      <a href="#/" data-nav="home">Beranda</a>
+      <a href="#/materi/1" data-nav="materi">Materi</a>
+      <a href="#/lab" data-nav="lab">Game</a>
+      <a href="#/kuis" data-nav="kuis">Kuis</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Aktifkan mode gelap" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <span class="theme-label">Mode Gelap</span>
+    </button>
+  </div>
 </header>
 <main id="main" tabindex="-1">
   <section id="home" class="page">
     <div class="hero">
       <div>
         <p class="kicker">IPAS · Sistem Saraf &amp; Sistem Gerak</p>
-        <h1>Dari rangsangan sampai gerakan, <em>dalam sepersekian detik.</em></h1>
+        <h1>Eksplorasi  <em>Sistem Saraf & Gerak Manusia</em></h1>
         <p class="lead">Saat tanganmu menjauh dari panci panas, otak, saraf, otot, dan tulang sudah bekerja sebagai satu tim. Pelajari tujuh bab ringkas, lalu uji pemahamanmu.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#/materi/1">Mulai dari Otak</a>
@@ -33,7 +48,7 @@
         </div>
       </div>
       <figure class="plate">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nervous_system_diagram-en.svg?width=700" alt="Diagram sistem saraf manusia: otak, sumsum tulang belakang, dan saraf tepi" width="540" height="600">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiMWQOZU-fb331V2E-qLJ17CmgNKEkeGWwz449L1lcSqs_mdSdHrnofcc&s=10" alt="Diagram sistem saraf manusia: otak, sumsum tulang belakang, dan saraf tepi" width="540" height="600">
         <figcaption><span>Plate 01</span> Sistem saraf manusia · <a href="https://commons.wikimedia.org/wiki/File:Nervous_system_diagram-en.svg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption>
       </figure>
     </div>
@@ -62,8 +77,11 @@
   <section id="kuis" class="page hidden">
     <div class="quiz" id="quiz"></div>
   </section>
+  <section id="lab" class="page hidden"><div class="quiz lab" id="labbox"></div></section>
 </main>
-<footer>NeuroPedia · Ahmad Denny Khoirul Huda(02) · 10 PPLG 2.</footer>
+<footer>Media Interaktif Sistem Gerak Manusia</footer>
+<script src="detail.js"></script>
+<script src="game.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
