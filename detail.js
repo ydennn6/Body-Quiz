@@ -15,7 +15,51 @@ const DETAIL = {
     { focus: ["panggul", "femur"],
       p: ["Otot melekat pada tulang melalui tendon. Saat otot berkontraksi, tulang berperan sebagai tuas sehingga tarikan kecil dapat menghasilkan gerakan yang besar.",
           "Di bagian dalam tulang tertentu, seperti tulang panggul, tulang dada, dan ujung tulang paha, terdapat sumsum tulang merah yang membuat sel darah merah, sel darah putih, dan keping darah. Tulang juga menyimpan kalsium dan fosfor sebagai cadangan mineral tubuh."],
-      f: ["Sumsum tulang kuning menyimpan lemak, sedangkan sumsum tulang merah menghasilkan sel darah.", "Tulang terus diperbarui (remodeling), itulah sebabnya tulang patah bisa menyambung kembali."] }
+      f: ["Sumsum tulang kuning menyimpan lemak, sedangkan sumsum tulang merah menghasilkan sel darah.", "Tulang terus diperbarui (remodeling), itulah sebabnya tulang patah bisa menyambung kembali."] },
+    { focus: ["belakang", "rusuk", "femur"],
+      p: ["Kelainan pada tulang umumnya dibagi menjadi tiga kelompok: kelainan bentuk atau lengkung tulang belakang (kifosis, lordosis, skoliosis), gangguan kepadatan dan mineralisasi tulang (osteoporosis dan rakitis), serta cedera fisik pada struktur tulang (fraktur/patah tulang).",
+          "Sebagian besar gangguan tersebut dapat dicegah dengan menjaga postur tubuh tetap tegak saat duduk atau mengangkat beban, berolahraga teratur, serta mencukupi kebutuhan kalsium, fosfor, dan vitamin D."],
+      f: ["Membiasakan duduk tegak dan membawa tas di kedua bahu membantu mencegah kifosis, lordosis, dan skoliosis.", "Asupan kalsium, vitamin D, serta sinar matahari pagi penting untuk menjaga kekuatan dan kepadatan tulang."],
+      itemsTitle: "Jenis-jenis kelainan dan gangguan pada tulang",
+      items: [
+        {
+          title: "Kifosis (Tulang belakang membungkuk ke belakang)",
+          desc: "Kelainan lengkung tulang belakang bagian punggung atas yang melengkung berlebihan ke belakang sehingga tubuh tampak membungkuk. Kifosis sering dipicu oleh kebiasaan duduk membungkuk dalam waktu lama, melemahnya otot punggung, atau pengeroposan tulang.",
+          img: ["Kyphosis.png", "Vertebral_column_disorders_-_Normal_Scoliosis_Lordosis_Kyphosis_--_Smart-Servier.jpg"],
+          cap: "Ilustrasi kelainan tulang belakang kifosis"
+        },
+        {
+          title: "Lordosis (Tulang pinggang melengkung ke depan)",
+          desc: "Kelainan tulang belakang pada daerah pinggang (lumbar) yang melengkung terlalu jauh ke depan sehingga bagian perut tampak terdorong maju dan bokong lebih menonjol. Kondisi ini dapat disebabkan oleh postur duduk yang salah, kelebihan berat badan, atau melemahnya otot perut.",
+          img: ["Lordosis.png", "Vertebral_column_disorders_-_Normal_Scoliosis_Lordosis_Kyphosis_--_Smart-Servier.jpg"],
+          cap: "Ilustrasi kelainan tulang belakang lordosis"
+        },
+        {
+          title: "Skoliosis (Tulang belakang melengkung ke samping)",
+          desc: "Kelainan lengkung tulang belakang yang miring atau melengkung ke sisi kiri maupun kanan membentuk huruf S atau C. Jika tidak ditangani, posisi bahu dan pinggul bisa tampak tidak sejajar akibat sering membawa beban berat hanya di satu sisi bahu atau posisi duduk miring.",
+          img: ["Blausen_0785_Scoliosis_01.png", "Vertebral_column_disorders_-_Normal_Scoliosis_Lordosis_Kyphosis_--_Smart-Servier.jpg"],
+          cap: "Ilustrasi kelainan tulang belakang skoliosis"
+        },
+        {
+          title: "Osteoporosis (Pengeroposan tulang)",
+          desc: "Gangguan penurunan kepadatan massa tulang sehingga rongga di dalam tulang membesar, tulang menjadi rapuh, dan mudah patah meskipun hanya terkena benturan ringan. Osteoporosis berkaitan erat dengan kurangnya kalsium, vitamin D, aktivitas fisik, serta faktor usia.",
+          img: ["Blausen_0686_Osteoporosis_01.png"],
+          cap: "Perbandingan struktur tulang normal dan tulang osteoporosis"
+        },
+        {
+          title: "Rakitis (Pelunakan tulang akibat kurang vitamin D)",
+          desc: "Kelainan pertumbuhan tulang pada masa anak-anak akibat kekurangan vitamin D, kalsium, atau fosfor. Karena tulang menjadi lunak dan kurang kuat menopang berat badan, tulang kaki dapat melengkung membentuk huruf O atau X.",
+          img: ["Child_with_rickets.svg", "XrayRicketsLegssmall.jpg"],
+          cap: "Ilustrasi pembengkokan tulang kaki akibat rakitis"
+        },
+        {
+          title: "Fraktur (Patah atau retaknya tulang)",
+          desc: "Terputusnya keutuhan jaringan tulang (retak atau patah) akibat benturan keras, kecelakaan, atau jatuh. Fraktur dibagi antara lain menjadi fraktur tertutup (tulang patah di dalam tanpa menembus kulit) dan fraktur terbuka (ujung tulang menembus kulit).",
+          img: ["Kind_of_fractures_-_Comminuted_--_Smart-Servier.png", "Fracture_repair_--_Smart-Servier.jpg"],
+          cap: "Ilustrasi jenis patah tulang (fraktur)"
+        }
+      ]
+    }
   ],
   4: [
     { focus: ["siku"],
@@ -962,24 +1006,52 @@ function mount3D(box, ci, focus = []) {
 
 function showDetail(ci, k, dir) {
   const c = chapters[ci], d = DETAIL[ci][k], total = DETAIL[ci].length, base = `#/materi/${ci + 1}`;
+  const items = d.items || [];
   $("chapter").innerHTML = `
   <article class="chapter ${dir === "prev" ? "prev" : ""}">
-    <p class="crumb"><a href="${base}">← Kembali ke bab ${c.title}</a></p>
-    <div class="chapter-head"><span class="no" aria-hidden="true">${k + 1}</span>
-      <div><p class="group">${c.title} · Poin ${k + 1} dari ${total}</p><h1 tabindex="-1" id="ch-title">${c.pts[k][0]}</h1></div></div>
+    <p class="crumb"><a href="${base}">← Kembali ke Bab ${ci + 1}: ${c.title}</a></p>
+    <div class="chapter-head"><span class="no" aria-hidden="true">${ci + 1}.${k + 1}</span>
+      <div><p class="group">${c.title} · Sub-bab ${k + 1} dari ${total}</p><h1 tabindex="-1" id="ch-title">${c.pts[k][0]}</h1></div></div>
     <p class="lead">${c.pts[k][1]}</p>
+    ${renderSubnav(ci, k)}
     <div class="cols2">
       <div class="detail-text">${d.p.map(t => `<p class="para">${t}</p>`).join("")}
         <h2 class="v-h">Fakta penting</h2><ul class="facts">${d.f.map(x => `<li>${x}</li>`).join("")}</ul></div>
       <div class="viewer-sec card-box"><div id="viewer"></div></div>
     </div>
+    ${items.length ? `
+    <section class="detail-types" aria-labelledby="types-h">
+      <h2 class="v-h" id="types-h">${d.itemsTitle || "Jenis-jenis materi"}</h2>
+      <div class="type-list">
+        ${items.map((item, idx) => `
+          <article class="type-card card-box" style="animation-delay:${(idx * 0.06).toFixed(2)}s">
+            <div class="type-body">
+              <span class="type-no" aria-hidden="true">${idx + 1}</span>
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+            </div>
+            <figure class="figure">
+              <div class="img-wrap"><img alt="${item.cap}" width="900" height="900"></div>
+              <figcaption><span>Ilustrasi ${idx + 1}</span>${item.cap} · <a class="img-src" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption>
+            </figure>
+          </article>
+        `).join("")}
+      </div>
+    </section>` : ""}
   </article>`;
+  const typeCards = $("chapter").querySelectorAll(".type-card");
+  items.forEach((item, idx) => {
+    const card = typeCards[idx];
+    loadImage(card.querySelector("img"), item.img, card.querySelector(".img-src"));
+  });
   mount3D($("viewer"), ci, d.focus);
+  const prevSub = k > 0 ? c.pts[k - 1][0] : null;
+  const nextSub = k < total - 1 ? c.pts[k + 1][0] : null;
   $("pager").innerHTML = `
-    <a class="btn btn-ghost" href="${k > 0 ? `${base}/${k}` : base}">← ${k > 0 ? "Poin " + k : "Bab"}</a>
-    <span class="count">${k + 1} / ${total}</span>
-    <a class="btn btn-primary" href="${k < total - 1 ? `${base}/${k + 2}` : base}">${k < total - 1 ? "Poin " + (k + 2) + " →" : "Selesai"}</a>`;
-  document.querySelectorAll("#toc a").forEach(a => a.classList.toggle("on", +a.dataset.i === ci));
+    <a class="pager-btn prev" href="${k > 0 ? `${base}/${k}` : base}"><small>${k > 0 ? `← Sub-bab ${ci + 1}.${k}` : "← Ringkasan Bab"}</small><strong>${prevSub || c.title}</strong></a>
+    <span class="count">Sub-bab ${k + 1} / ${total}</span>
+    <a class="pager-btn next primary" href="${k < total - 1 ? `${base}/${k + 2}` : base}"><small>${k < total - 1 ? `Sub-bab ${ci + 1}.${k + 2} →` : "Selesai →"}</small><strong>${nextSub || `Kembali ke ${c.title}`}</strong></a>`;
+  buildToc(ci, k);
   document.title = `${c.pts[k][0]} · NeuroPedia`;
   current = ci;
 }

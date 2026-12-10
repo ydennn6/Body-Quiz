@@ -93,8 +93,12 @@ const chapters = [
         "Tempat melekat otot dan pembentuk darah",
         "Otot melekat pada tulang lewat tendon. Sumsum tulang merah di dalam tulang tertentu menghasilkan sel darah.",
       ],
+      [
+        "Kelainan dan gangguan pada tulang",
+        "Tulang dapat mengalami gangguan akibat kebiasaan postur tubuh yang salah, kekurangan nutrisi seperti kalsium dan vitamin D, penurunan kepadatan tulang, maupun cedera. Beberapa jenisnya meliputi kifosis, lordosis, skoliosis, osteoporosis, rakitis, dan fraktur (patah tulang).",
+      ],
     ],
-    note: "Tulang bukan benda mati. Ia terus diperbarui dan bisa menyambung kembali ketika patah.",
+    note: "Tulang bukan benda mati. Ia terus diperbarui dan bisa menyambung kembali ketika patah, serta perlu dijaga dengan postur duduk tegak dan asupan kalsium serta vitamin D.",
   },
   {
     group: "Sistem Gerak",
@@ -164,6 +168,45 @@ const chapters = [
       ],
     ],
     note: "Jika jalur saraf ke otot terputus, otot tetap utuh tetapi tidak menerima perintah, sehingga bagian tubuh itu sulit digerakkan.",
+  },
+  {
+    group: "Gabungan",
+    title: "Gerak Sadar dan Refleks",
+    figures: [
+      {
+        img: ["1426_Corticospinal_Pathway.jpg"],
+        cap: "Jalur gerak sadar: perintah turun dari otak melalui sumsum tulang belakang menuju otot",
+      },
+      {
+        img: [
+          "Reflex_Arc.svg",
+          "Patellar-knee-reflex.png",
+          "Patellar_tendon_reflex_arc.png",
+          "Knee_jerk_reflex.png",
+        ],
+        cap: "Lengkung gerak refleks: impuls diproses langsung di sumsum tulang belakang",
+      },
+    ],
+    lead: "Gerakan tubuh manusia terbagi menjadi gerak sadar yang dikendalikan otak dan gerak refleks yang berlangsung sangat cepat melalui sumsum tulang belakang. Keduanya memakai reseptor, saraf, dan otot, tetapi pusat pengolahnya berbeda.",
+    pts: [
+      [
+        "Gerak sadar (disengaja)",
+        "Gerakan yang dilakukan dengan kesadaran dan dapat direncanakan atau ditahan, seperti menulis, berjalan, dan mengambil gelas. Alurnya: rangsangan → reseptor → saraf sensorik → otak → saraf motorik → otot.",
+      ],
+      [
+        "Gerak refleks (tak disengaja)",
+        "Respons cepat dan otomatis untuk melindungi tubuh dari bahaya, misalnya menarik tangan dari benda panas, berkedip, atau refleks lutut. Alurnya: rangsangan → reseptor → saraf sensorik → sumsum tulang belakang → saraf motorik → otot.",
+      ],
+      [
+        "Perbedaan kecepatan dan pusat kendali",
+        "Gerak sadar diolah di otak sehingga membutuhkan waktu lebih lama (sekitar 250 milidetik) dan dapat dikendalikan. Gerak refleks melewati jalur pendek di sumsum tulang belakang tanpa menunggu otak, sehingga terjadi dalam sepersekian detik.",
+      ],
+      [
+        "Peran otak pada gerak refleks",
+        "Saat gerak refleks terjadi, sumsum tulang belakang langsung menggerakkan otot terlebih dahulu, lalu sinyal tetap diteruskan ke otak. Itulah sebabnya kita menarik tangan lebih dulu sebelum sempat merasa panas atau sakit.",
+      ],
+    ],
+    note: "Kamu dapat menguji kecepatan gerak sadarmu dan menjalankan simulasi impuls gerak sadar vs gerak refleks di halaman Game.",
   },
 ];
 
@@ -251,17 +294,53 @@ const pages = ["home", "materi", "kuis", "lab"];
 let current = 0,
   quiz = { i: 0, answers: [], locked: false, done: false };
 
-function buildToc() {
-  let html = "",
+function buildToc(activeCi = current, activeSub = -1) {
+  let html = '<p class="toc-title">Daftar Bab &amp; Sub-bab</p>',
     last = "";
   chapters.forEach((c, i) => {
     if (c.group !== last) {
       html += `<h2>${c.group}</h2>`;
       last = c.group;
     }
-    html += `<a href="#/materi/${i + 1}" data-i="${i}"><i>${String(i + 1).padStart(2, "0")}</i>${c.title}</a>`;
+    const isCurrent = i === activeCi;
+    const isBabActive = isCurrent && activeSub === -1;
+    const isParentActive = isCurrent && activeSub >= 0;
+    html += `<a href="#/materi/${i + 1}" data-i="${i}" class="${isBabActive ? "on" : isParentActive ? "parent-on" : ""}"><i>${String(i + 1).padStart(2, "0")}</i><span>${c.title}</span></a>`;
+    if (isCurrent && DETAIL[i]) {
+      html += `<div class="toc-sub" role="group" aria-label="Sub-bab ${c.title}">`;
+      html += `<a href="#/materi/${i + 1}" class="${activeSub === -1 ? "on" : ""}"><i>•</i><span>Ringkasan Bab</span></a>`;
+      c.pts.forEach((p, k) => {
+        if (k < DETAIL[i].length) {
+          html += `<a href="#/materi/${i + 1}/${k + 1}" class="${activeSub === k ? "on" : ""}"><i>${i + 1}.${k + 1}</i><span>${p[0]}</span></a>`;
+        }
+      });
+      html += `</div>`;
+    }
   });
   $("toc").innerHTML = html;
+  const on = document.querySelector("#toc > a.on, #toc > a.parent-on");
+  if (on && on.scrollIntoView) {
+    on.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+}
+
+function renderSubnav(ci, activeSub = -1) {
+  if (!DETAIL[ci]) return "";
+  const c = chapters[ci];
+  return `
+  <nav class="subnav" aria-label="Navigasi sub-bab ${c.title}">
+    <span class="subnav-label">Pilih tampilan:</span>
+    <div class="subnav-pills">
+      <a href="#/materi/${ci + 1}" class="sub-pill ${activeSub === -1 ? "on" : ""}">Ringkasan Bab</a>
+      ${c.pts
+        .slice(0, DETAIL[ci].length)
+        .map(
+          (p, k) =>
+            `<a href="#/materi/${ci + 1}/${k + 1}" class="sub-pill ${activeSub === k ? "on" : ""}"><b>${ci + 1}.${k + 1}</b> ${p[0]}</a>`,
+        )
+        .join("")}
+    </div>
+  </nav>`;
 }
 
 function loadImage(img, list, link) {
@@ -291,37 +370,46 @@ function loadImage(img, list, link) {
 function showChapter(i, dir) {
   const c = chapters[i];
   const no = String(i + 1).padStart(2, "0");
+  const figures = c.figures || (c.img ? [{ img: c.img, cap: c.cap }] : []);
   $("chapter").innerHTML = `
   <article class="chapter ${dir === "prev" ? "prev" : ""}">
     <div class="chapter-head"><span class="no" aria-hidden="true">${no}</span>
       <div><p class="group">${c.group} · Bab ${i + 1} dari ${chapters.length}</p><h1 tabindex="-1" id="ch-title">${c.title}</h1></div></div>
     <p class="lead">${c.lead}</p>
+    ${renderSubnav(i, -1)}
     <div class="chapter-grid">
       <div class="text-col">
-        <div class="points">${c.pts.map((p, k) => `<div class="point"><span>${k + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p>${DETAIL[i] ? `<a class="more" href="#/materi/${i + 1}/${k + 1}">Pelajari lebih rinci →</a>` : ""}</div>`).join("")}</div>
+        <div class="points">${c.pts.map((p, k) => `<div class="point"><span>${k + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p>${DETAIL[i] ? `<a class="more" href="#/materi/${i + 1}/${k + 1}">Buka sub-bab ${i + 1}.${k + 1} →</a>` : ""}</div>`).join("")}</div>
         <aside class="note"><strong>Ingat ini:</strong> ${c.note}</aside>
       </div>
       <div class="visual-col">
         ${MODEL[i] ? `<section class="viewer-sec card-box"><div id="viewer"></div></section>` : ""}
-        <figure class="figure card-box"><div class="img-wrap"><img alt="Ilustrasi ${c.title}: ${c.cap}" width="900" height="900"></div>
-          <figcaption><span>Ilustrasi</span>${c.cap} · <a id="img-src" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+        ${figures
+          .map(
+            (fig, fi) => `
+          <figure class="figure card-box"><div class="img-wrap"><img alt="Ilustrasi ${c.title}: ${fig.cap}" width="900" height="900"></div>
+            <figcaption><span>Ilustrasi${figures.length > 1 ? ` ${fi + 1}` : ""}</span>${fig.cap} · <a class="img-src" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+        `,
+          )
+          .join("")}
       </div>
     </div>
   </article>`;
-  loadImage(document.querySelector(".img-wrap img"), c.img, $("img-src"));
+  const figEls = $("chapter").querySelectorAll(".figure");
+  figures.forEach((fig, fi) => {
+    const fEl = figEls[fi];
+    loadImage(fEl.querySelector("img"), fig.img, fEl.querySelector(".img-src"));
+  });
   if (MODEL[i]) mount3D($("viewer"), i);
   else stopViewer();
   const last = i === chapters.length - 1;
+  const prevCh = i > 0 ? chapters[i - 1] : null;
+  const nextCh = !last ? chapters[i + 1] : null;
   $("pager").innerHTML = `
-    ${i > 0 ? `<a class="btn btn-ghost" href="#/materi/${i}">← ${chapters[i - 1].title.split(" ")[0]}</a>` : `<span></span>`}
-    <span class="count">${i + 1} / ${chapters.length}</span>
-    <a class="btn btn-primary" href="${last ? "#/kuis" : `#/materi/${i + 2}`}">${last ? "Mulai kuis →" : chapters[i + 1].title.split(" ")[0] + " →"}</a>`;
-  document
-    .querySelectorAll("#toc a")
-    .forEach((a) => a.classList.toggle("on", +a.dataset.i === i));
-  const on = document.querySelector("#toc a.on");
-  if (on && on.scrollIntoView)
-    on.scrollIntoView({ block: "nearest", inline: "center" });
+    ${prevCh ? `<a class="pager-btn prev" href="#/materi/${i}"><small>← Bab ${String(i).padStart(2, "0")}</small><strong>${prevCh.title}</strong></a>` : `<span></span>`}
+    <span class="count">Bab ${i + 1} / ${chapters.length}</span>
+    <a class="pager-btn next primary" href="${last ? "#/kuis" : `#/materi/${i + 2}`}"><small>${last ? "Lanjut uji pemahaman" : `Bab ${String(i + 2).padStart(2, "0")} →`}</small><strong>${last ? "Mulai Kuis →" : nextCh.title}</strong></a>`;
+  buildToc(i, -1);
   document.title = `${c.title} · NeuroPedia`;
   current = i;
 }
